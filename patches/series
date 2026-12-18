@@ -28,3 +28,5 @@ silence_system_logspam.patch
 use_unlikely_wrap_cpufreq.patch
 0001-linux6.1.y-bore5.1.0.patch
 0002-constgran-vanilla-max.patch
+nomount_kernel_integration.patch
+nomount_fionread_do_vfs_ioctl.patch

@@ -44,7 +44,7 @@ de las rutas normales. BTF requiere que pahole esté en PATH.
 | Actualización EZK1 | Archivos comunes seleccionados del delta oficial de Samsung S928BXXS6EZK1_kernel.tar.gz |
 | Optimizaciones | [WildKernels/kernel_patches](https://github.com/WildKernels/kernel_patches/tree/70c394f16d82b0f85a4f07617630d82dde6d203c), serie en patches/series |
 | BORE | [jimsterino98/bore-scheduler](https://github.com/jimsterino98/bore-scheduler/tree/d8304f91d881e9d4bb6689481457a01eae4e7f8b/patches/legacy/linux-6.1-bore) |
-| NoMount | [maxsteeel/nomount](https://github.com/maxsteeel/nomount/tree/efa2e5f84710c38342c37e9b1d21a71d2756d50d/kernel) |
+| NoMount | [NoMount Suite, Prism 1.36.12](https://github.com/Bouteillepleine/NoMount-Suite/tree/6bdb949c5011622d0865c45d111a98653f575d12/hookless) |
 | BBG | [vc-teahouse/Baseband-guard](https://github.com/vc-teahouse/Baseband-guard/tree/48d9fdea643bcb41d204541400e9d8656b97a54f) |
 
 El repositorio contiene el delta, la configuración y los scripts. El árbol

@@ -50,9 +50,8 @@ done < "$patch_dir/series"
 sed -i 's/pm_wakeup_event(dev, 2 \* MSEC_PER_SEC);/pm_wakeup_event(dev, ktime_to_ms(min) + 1);/' \
     "$stage/kernel/time/alarmtimer.c"
 
-cp -a -- "$repo/vendor/nomount" "$stage/fs/nomount"
+cp -a -- "$repo/vendor/nomount/"{nomount.c,nomount.h} "$stage/fs/"
 cp -a -- "$repo/vendor/baseband-guard" "$stage/security/baseband-guard"
-printf '\nobj-$(CONFIG_NOMOUNT) += nomount/\n' >> "$stage/fs/Makefile"
 printf '\nobj-$(CONFIG_BBG) += baseband-guard/\n' >> "$stage/security/Makefile"
 python3 "$repo/scripts/wire-kconfig.py" "$stage"
 
