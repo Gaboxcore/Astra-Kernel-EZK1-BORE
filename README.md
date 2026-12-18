@@ -6,8 +6,7 @@ Fuentes de compilación para Samsung Galaxy S24 Ultra **SM-S928B**, firmware
 La configuración procede de la imagen Astra con **BORE 5.1.0** que arrancó en
 el teléfono. Conserva 100 Hz, RFKILL como módulo, NoMount, Baseband Guard,
 NTSync, BBRv3 disponible con CUBIC predeterminado, y los ajustes de planificación,
-CPU, memoria, almacenamiento y red de la base. Incluye la lista de 8.349
-exportaciones de la imagen de referencia. ADIOS queda excluido.
+CPU, memoria, almacenamiento y red
 
 ## Preparar y compilar
 
