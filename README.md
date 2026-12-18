@@ -12,7 +12,7 @@ exportaciones de la imagen de referencia. ADIOS queda excluido.
 ## Preparar y compilar
 
 Hace falta Linux x86-64, Git, curl, GNU tar, patch, Python 3, Make, GCC de host,
-binutils, bc, bison, flex, OpenSSL y las cabeceras de desarrollo de OpenSSL y
+binutils, bc, bison, flex, cpio, OpenSSL y las cabeceras de desarrollo de OpenSSL y
 libelf. La compilación de referencia usa **Android Clang r487747c** (17.0.2),
 LLD 17.0.2 y Pahole 1.23 para BTF.
 
