@@ -7,7 +7,7 @@ base_commit=d4f51dbc66e834d38ed59916b5bd9a6c5edbf25c
 patch_dir="$repo/patches"
 
 if [[ -e "$source_dir" ]]; then
-    printf 'Ya existe %s. Usa ese árbol o muévelo antes de preparar otro.\n' "$source_dir" >&2
+    printf '%s already exists. Use that tree or move it before preparing a new one.\n' "$source_dir" >&2
     exit 1
 fi
 
@@ -18,14 +18,14 @@ trap 'rm -rf -- "$stage"' EXIT
 if [[ -n ${ASTRA_BASE_TREE:-} ]]; then
     commit=$(git -C "$ASTRA_BASE_TREE" rev-parse HEAD)
     if [[ "$commit" != "$base_commit" ]]; then
-        printf 'La revisión de ASTRA_BASE_TREE no coincide con la base fijada.\n' >&2
+        printf 'ASTRA_BASE_TREE does not point to the pinned revision.\n' >&2
         exit 1
     fi
     git -C "$ASTRA_BASE_TREE" archive HEAD:kernel_platform/common | tar -xf - -C "$stage"
 else
     if [[ ! -s "$archive" ]]; then
         if [[ -n ${ASTRA_BASE_ARCHIVE:-} ]]; then
-            printf 'No se encontró el archivo indicado por ASTRA_BASE_ARCHIVE.\n' >&2
+            printf 'The archive specified by ASTRA_BASE_ARCHIVE was not found.\n' >&2
             exit 1
         fi
         curl --fail --location --retry 2 \
@@ -42,7 +42,7 @@ cp -- "$repo/config/abi_symbollist.raw" "$stage/abi_symbollist.raw"
 cp -a -- "$repo/vendor/samsung-ezk1-common/." "$stage/"
 
 while IFS= read -r name; do
-    printf 'Aplicando %s\n' "$name"
+    printf 'Applying %s\n' "$name"
     patch --directory="$stage" -p1 --forward --batch --no-backup-if-mismatch < "$patch_dir/$name"
 done < "$patch_dir/series"
 
@@ -60,4 +60,4 @@ python3 "$repo/scripts/wire-kconfig.py" "$stage"
 rm -f -- "$stage/android/abi_gki_protected_exports_aarch64"
 mv -- "$stage" "$source_dir"
 trap - EXIT
-printf 'Fuentes preparadas en %s\n' "$source_dir"
+printf 'Sources prepared in %s\n' "$source_dir"

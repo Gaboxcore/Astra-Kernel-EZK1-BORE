@@ -11,11 +11,11 @@ if [[ -n ${ASTRA_CLANG_BIN:-} ]]; then
     export PATH="$ASTRA_CLANG_BIN:$PATH"
 fi
 if ! command -v clang >/dev/null; then
-    printf 'Falta Clang. Define ASTRA_CLANG_BIN con el directorio bin de r487747c.\n' >&2
+    printf 'Clang is required. Set ASTRA_CLANG_BIN to the r487747c bin directory.\n' >&2
     exit 1
 fi
 if [[ ! -f "$source_dir/Makefile" ]]; then
-    printf 'Prepara las fuentes con ./scripts/prepare-source.sh.\n' >&2
+    printf 'Prepare the sources with ./scripts/prepare-source.sh.\n' >&2
     exit 1
 fi
 
@@ -34,12 +34,12 @@ grep -qx 'CONFIG_SCHED_BORE=y' "$out/.config"
 grep -qx 'CONFIG_HZ=100' "$out/.config"
 grep -qx 'CONFIG_RFKILL=m' "$out/.config"
 if grep -qE '^CONFIG_(MQ_IOSCHED_ADIOS|ASTRA_ADIOS_USERDATA_DEFAULT)=' "$out/.config"; then
-    printf 'La configuración contiene ADIOS.\n' >&2
+    printf 'The configuration enables an unsupported I/O scheduler.\n' >&2
     exit 1
 fi
 release=$(make "${args[@]}" -s kernelrelease)
 if [[ "$release" != 6.1.162-android14-11-abS928BXXS6EZK1 ]]; then
-    printf 'Versión de kernel inesperada: %s\n' "$release" >&2
+    printf 'Unexpected kernel release: %s\n' "$release" >&2
     exit 1
 fi
 make "${args[@]}" -j"$jobs" Image
