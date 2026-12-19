@@ -1,12 +1,32 @@
-# Astra Kernel EZK1 con BORE
+# Astra Kernel EZK1
 
-Fuentes de compilación para Samsung Galaxy S24 Ultra **SM-S928B**, firmware
-**S928BXXS6EZK1**, Linux **6.1.162** ARM64 y KMI **android14-11**.
+Kernel para el **Samsung Galaxy S24 Ultra** basado en las fuentes abiertas de Samsung, con **BORE 5.1.0** y soporte para **APatch**.
 
-La configuración procede de la imagen Astra con **BORE 5.1.0** que arrancó en
-el teléfono. Conserva 100 Hz, RFKILL como módulo, NoMount, Baseband Guard,
-NTSync, BBRv3 disponible con CUBIC predeterminado, y los ajustes de planificación,
-CPU, memoria, almacenamiento y red
+[Ver release / View release](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1) · [Descargar ZIP para TWRP / Download TWRP ZIP](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/download/ezk1-bore-apatch-r1/Astra_Kernel_SM-S928B_EZK1_BORE_APatch_TWRP.zip)
+
+## Compatibilidad / Compatibility
+
+| Dispositivo / Device | Firmware | Kernel | KMI |
+| --- | --- | --- | --- |
+| Samsung Galaxy S24 Ultra **SM-S928B** | **S928BXXS6EZK1** | Linux **6.1.162 ARM64** | **android14-11** |
+
+> [!IMPORTANT]
+> Verifica el modelo y el firmware del teléfono antes de instalar. Haz un respaldo de **Boot** en TWRP.
+
+---
+
+## Características / Features
+
+- **Planificación de CPU.** BORE 5.1.0 y frecuencia de tick de 100 Hz.
+- **Memoria y almacenamiento.** LRU multigeneracional y compresión F2FS.
+- **Red.** CUBIC por defecto, BBRv3 disponible y conjuntos de IP.
+- **Controladores y módulos.** NoMount Prism 1.36.12, Baseband Guard y NTSync integrados. RFKILL como módulo.
+
+## Instalación / Installation
+
+El ZIP incluye la imagen base. Extráela, parchéala con APatch Manager y pon la salida con el nombre `astra_apatch_patched.img` junto al ZIP antes de flashear en TWRP. Sigue los pasos del release para tu modelo y firmware. [Guía en español e inglés / Installation guide](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1)
+
+---
 
 ## Preparar y compilar
 
@@ -50,3 +70,7 @@ El repositorio contiene el delta, la configuración y los scripts. El árbol
 base se descarga al prepararlo. WALT y los módulos del fabricante se aprovisionan
 con el firmware. Los cambios hechos desde Termux o desde módulos instalados en el
 teléfono son ajustes de ejecución externos a esta configuración.
+
+## Créditos / Credits
+
+Gracias a Samsung, WildKernels, Masahito Suzuki, jimsterino98, Bouteillepleine, maxsteeel, vc-teahouse, Elizabeth Figura, los equipos de BBR, APatch y KernelPatch, y Team Win. [Créditos por componente y por archivo / Component and file credits](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1#credits--créditos)
