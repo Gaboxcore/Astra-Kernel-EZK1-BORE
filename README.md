@@ -1,5 +1,5 @@
 <h1 align="center"><img src="assets/astra-kernel-banner.png" alt="Astra Kernel" width="1080"></h1>
-<p align="center">Samsung Galaxy S24 Ultra · SM-S928B</p>
+<p align="center">Samsung Galaxy S24 Ultra · SM-S928B · One UI 9 only</p>
 
 <p align="center">
   <img alt="Firmware EZK1" src="https://img.shields.io/badge/Firmware-EZK1-465B9B?style=flat">
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="#features">Features</a> · <a href="#zram-multi-comp">ZRAM Multi-Comp</a> · <a href="#installation">Installation</a> · <a href="https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-multicomp-r1">Multi-Comp release</a> · <a href="https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1">Original BORE release</a>
+  <a href="#features">Features</a> · <a href="#zram-multi-comp">ZRAM Multi-Comp</a> · <a href="#installation">Installation</a> · <a href="https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-multicomp">Multi-Comp release</a> · <a href="https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1">Original BORE release</a>
 </p>
 
 ## Features
@@ -22,12 +22,12 @@
 
 ## Compatibility
 
-| Device | Firmware | Kernel | KMI |
-| --- | --- | --- | --- |
-| Samsung Galaxy S24 Ultra **SM-S928B** | **S928BXXS6EZK1** | Linux **6.1.162 ARM64** | **android14-11** |
+| Device | One UI | Firmware | Kernel | KMI |
+| --- | --- | --- | --- | --- |
+| Samsung Galaxy S24 Ultra **SM-S928B** | **One UI 9 only** | **S928BXXS6EZK1** | Linux **6.1.162 ARM64** | **android14-11** |
 
 > [!CAUTION]
-> Check the model and firmware before installing. Back up **Boot** in TWRP and keep a working boot image available.
+> Confirm the phone runs One UI 9 on the listed model and firmware before installing. Back up **Boot** in TWRP and keep a working boot image available.
 
 ## ZRAM Multi-Comp
 
@@ -46,13 +46,13 @@ a Zstd recompression test. In that pass, 123 of 128 pages became smaller and
 
 ## Installation
 
-Download the [Multi-Comp R1 recovery ZIP](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-multicomp-r1) for SM-S928B on
-S928BXXS6EZK1 with an unlocked bootloader. Install the ZIP directly in
+Download the [Multi-Comp recovery ZIP](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-multicomp) for SM-S928B on
+One UI 9 and S928BXXS6EZK1 with an unlocked bootloader. Install the ZIP directly in
 OrangeFox or TWRP. It includes the Boot image patched with APatch 11307 and
 uses the official manager signature for authorization. The installer saves
 and verifies the previous Boot before writing.
 
-The [original BORE 5.1.0 APatch R1 release](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1) includes the earlier ZIP
+The [original BORE 5.1.0 APatch release](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1) includes the earlier ZIP
 without Multi-Comp and its local APatch instructions.
 
 ## Building from source
