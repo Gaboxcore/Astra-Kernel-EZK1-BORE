@@ -1,5 +1,7 @@
 <h1 align="center"><img src="assets/astra-kernel-banner.png" alt="Astra Kernel" width="1080"></h1>
-<p align="center">Samsung Galaxy S24 Ultra · SM-S928B · One UI 9 only</p>
+
+> [!IMPORTANT]
+> **One UI 9 only.** This kernel is for the **Galaxy S24 Ultra (SM-S928B)** running **S928BXXS6EZK1**.
 
 <p align="center">
   <img alt="Firmware EZK1" src="https://img.shields.io/badge/Firmware-EZK1-465B9B?style=flat">
