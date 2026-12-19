@@ -1,4 +1,4 @@
-<h1 align="center">Astra Kernel</h1>
+<h1 align="center"><img src="assets/astra-kernel-banner.png" alt="Astra Kernel" width="1080"></h1>
 <p align="center">Samsung Galaxy S24 Ultra · SM-S928B</p>
 
 <p align="center">
@@ -49,6 +49,8 @@ The source tree is prepared in `source/`. The build produces an ARM64 kernel ima
 Use `ASTRA_BASE_TREE=/path/to/Samsung_Kernels` when you already have the pinned checkout, or `ASTRA_BASE_ARCHIVE` to select an existing source archive. The preparation script builds a new tree and preserves the source checkout. Use `JOBS` for parallelism and `ASTRA_OUT` to set the build output directory. Set `ASTRA_HOST_INCLUDE` or `ASTRA_HOST_LIB` if your host dependencies are installed outside the default paths.
 
 ## Credits
+
+<a href="assets/astra-kernel-logo.png"><img src="assets/astra-kernel-logo.png" alt="Astra Kernel Horizon logo" width="80"></a>
 
 | Component | Developers and sources |
 | --- | --- |
