@@ -1,30 +1,87 @@
-# Astra Kernel EZK1
+<h1 align="center">Astra Kernel</h1>
+<p align="center">Samsung Galaxy S24 Ultra · SM-S928B</p>
 
-Kernel para el **Samsung Galaxy S24 Ultra** basado en las fuentes abiertas de Samsung, con **BORE 5.1.0** y soporte para **APatch**.
+<p align="center">
+  <img alt="Firmware EZK1" src="https://img.shields.io/badge/Firmware-EZK1-465B9B?style=flat">
+  <img alt="Linux 6.1.162" src="https://img.shields.io/badge/Linux-6.1.162-465B9B?style=flat">
+  <img alt="APatch" src="https://img.shields.io/badge/Root-APatch-465B9B?style=flat">
+  <img alt="BORE" src="https://img.shields.io/badge/Scheduler-BORE-465B9B?style=flat">
+</p>
 
-[Ver release / View release](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1) · [Descargar ZIP para TWRP / Download TWRP ZIP](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/download/ezk1-bore-apatch-r1/Astra_Kernel_SM-S928B_EZK1_BORE_APatch_TWRP.zip)
+<p align="center">
+  <a href="#español">Español</a> · <a href="#english">English</a> ·
+  <a href="https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1">Releases</a>
+</p>
 
-## Compatibilidad / Compatibility
+## Español
 
-| Dispositivo / Device | Firmware | Kernel | KMI |
-| --- | --- | --- | --- |
-| Samsung Galaxy S24 Ultra **SM-S928B** | **S928BXXS6EZK1** | Linux **6.1.162 ARM64** | **android14-11** |
+> [!CAUTION]
+> Usa el ZIP solo en un Galaxy S24 Ultra **SM-S928B** con la compilación **S928BXXS6EZK1**. Antes de flashear, haz una copia de seguridad y ten a mano la imagen de arranque original.
 
-> [!IMPORTANT]
-> Verifica el modelo y el firmware del teléfono antes de instalar. Haz un respaldo de **Boot** en TWRP.
+### Acerca de
 
----
+Astra Kernel es un kernel para el Galaxy S24 Ultra basado en el código fuente de Samsung para EZK1, con Linux 6.1.162, el planificador BORE 5.1.0 y soporte para APatch.
 
-## Características / Features
+### Características
 
-- **Planificación de CPU.** BORE 5.1.0 y frecuencia de tick de 100 Hz.
-- **Memoria y almacenamiento.** LRU multigeneracional y compresión F2FS.
-- **Red.** CUBIC por defecto, BBRv3 disponible y conjuntos de IP.
-- **Controladores y módulos.** NoMount Prism 1.36.12, Baseband Guard y NTSync integrados. RFKILL como módulo.
+- **APatch** aplicado localmente para gestionar el acceso root.
+- **BORE** como planificador de CPU.
+- **ZIP flasheable por TWRP** para la instalación.
 
-## Instalación / Installation
+### Instalación
 
-El ZIP incluye la imagen base. Extráela, parchéala con APatch Manager y pon la salida con el nombre `astra_apatch_patched.img` junto al ZIP antes de flashear en TWRP. Sigue los pasos del release para tu modelo y firmware. [Guía en español e inglés / Installation guide](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1)
+1. Comprueba el número de modelo y de compilación en los ajustes del teléfono.
+2. Descarga el ZIP para TWRP desde el [release de Astra EZK1](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1).
+3. Extrae la imagen de la carpeta `APatch/` y parchéala con APatch Manager. Guarda la salida como `astra_apatch_patched.img` junto al ZIP.
+4. Flashea el ZIP desde TWRP siguiendo las instrucciones del release.
+
+### Compatibilidad
+
+| Modelo | Compilación |
+| --- | --- |
+| Galaxy S24 Ultra · SM-S928B | `S928BXXS6EZK1` |
+
+### Créditos
+
+- [Samsung Open Source](https://opensource.samsung.com/) — código fuente base.
+- [Equipo de APatch](https://github.com/bmax121/APatch) — APatch.
+- [firelzrd](https://github.com/firelzrd/bore-scheduler) — planificador BORE.
+- [Team Win](https://twrp.me/about/) — entorno de recuperación TWRP. [Créditos por archivo y componente](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1#credits--créditos).
+
+## English
+
+> [!CAUTION]
+> Use this ZIP only on a Galaxy S24 Ultra **SM-S928B** running build **S928BXXS6EZK1**. Back up your data and keep a copy of the original boot image before flashing.
+
+### About
+
+Astra Kernel is a Galaxy S24 Ultra kernel built from Samsung's EZK1 sources with Linux 6.1.162, the BORE 5.1.0 scheduler, and APatch support.
+
+### Features
+
+- **APatch** applied locally for root access management.
+- **BORE** CPU scheduler.
+- **TWRP-flashable ZIP** for installation.
+
+### Installation
+
+1. Check the model and build number in your phone settings.
+2. Download the TWRP ZIP from the [Astra EZK1 release](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1).
+3. Extract the image from the `APatch/` folder and patch it with APatch Manager. Save the result as `astra_apatch_patched.img` next to the ZIP.
+4. Flash the ZIP in TWRP using the release instructions.
+
+### Supported device
+
+| Model | Build |
+| --- | --- |
+| Galaxy S24 Ultra · SM-S928B | `S928BXXS6EZK1` |
+
+### Credits
+
+- [Samsung Open Source](https://opensource.samsung.com/) — base kernel sources.
+- [APatch team](https://github.com/bmax121/APatch) — APatch.
+- [firelzrd](https://github.com/firelzrd/bore-scheduler) — BORE scheduler.
+- [Team Win](https://twrp.me/about/) — TWRP recovery. [File and component credits](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1#credits--créditos).
 
 ---
 
@@ -70,7 +127,3 @@ El repositorio contiene el delta, la configuración y los scripts. El árbol
 base se descarga al prepararlo. WALT y los módulos del fabricante se aprovisionan
 con el firmware. Los cambios hechos desde Termux o desde módulos instalados en el
 teléfono son ajustes de ejecución externos a esta configuración.
-
-## Créditos / Credits
-
-Gracias a Samsung, WildKernels, Masahito Suzuki, jimsterino98, Bouteillepleine, maxsteeel, vc-teahouse, Elizabeth Figura, los equipos de BBR, APatch y KernelPatch, y Team Win. [Créditos por componente y por archivo / Component and file credits](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1#credits--créditos)
