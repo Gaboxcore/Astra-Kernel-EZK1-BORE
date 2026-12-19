@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="#features">Features</a> · <a href="#zram-multi-comp">ZRAM Multi-Comp</a> · <a href="#installation">Installation</a> · <a href="https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1">Releases</a>
+  <a href="#features">Features</a> · <a href="#zram-multi-comp">ZRAM Multi-Comp</a> · <a href="#installation">Installation</a> · <a href="https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-multicomp-r1">Multi-Comp release</a> · <a href="https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1">Original BORE release</a>
 </p>
 
 ## Features
@@ -46,12 +46,14 @@ a Zstd recompression test. In that pass, 123 of 128 pages became smaller and
 
 ## Installation
 
-The [BORE 5.1.0 APatch R1 recovery package](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1)
-is the earlier release without Multi-Comp. Its installation steps follow below.
+Download the [Multi-Comp R1 recovery ZIP](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-multicomp-r1) for SM-S928B on
+S928BXXS6EZK1 with an unlocked bootloader. Install the ZIP directly in
+OrangeFox or TWRP. It includes the Boot image patched with APatch 11307 and
+uses the official manager signature for authorization. The installer saves
+and verifies the previous Boot before writing.
 
-1. Download the TWRP ZIP from the [Astra EZK1 release](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1).
-2. Extract the boot image from the ZIP's `APatch/` folder and patch it on your device with APatch Manager.
-3. Save the patched image as `astra_apatch_patched.img` next to the original ZIP. Flash the ZIP in TWRP and follow the [release instructions](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1#installation).
+The [original BORE 5.1.0 APatch R1 release](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1) includes the earlier ZIP
+without Multi-Comp and its local APatch instructions.
 
 ## Building from source
 
