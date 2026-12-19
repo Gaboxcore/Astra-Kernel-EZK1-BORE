@@ -55,9 +55,8 @@ cp -a -- "$repo/vendor/baseband-guard" "$stage/security/baseband-guard"
 printf '\nobj-$(CONFIG_BBG) += baseband-guard/\n' >> "$stage/security/Makefile"
 python3 "$repo/scripts/wire-kconfig.py" "$stage"
 
-# The tested Astra image exported the full kernel symbol set.
-# This file is the GKI export allowlist, distinct from the module-signature settings.
-rm -f -- "$stage/android/abi_gki_protected_exports_aarch64"
+test -s "$stage/android/abi_gki_protected_exports_aarch64"
+cp -- "$repo/vendor/samsung-ezk1-certs/samsung-ezk1-gki.pem" "$stage/certs/"
 mv -- "$stage" "$source_dir"
 trap - EXIT
 printf 'Sources prepared in %s\n' "$source_dir"

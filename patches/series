@@ -30,3 +30,6 @@ use_unlikely_wrap_cpufreq.patch
 0002-constgran-vanilla-max.patch
 nomount_kernel_integration.patch
 nomount_fionread_do_vfs_ioctl.patch
+Astra_EZK1_ZRAM_MultiComp.patch
+Astra_EZK1_ZRAM_Bounded_Recompress.patch
+Astra_EZK1_ZRAM_Builtin_Zstd_Default.patch

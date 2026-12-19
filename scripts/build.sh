@@ -33,6 +33,10 @@ make "${args[@]}" olddefconfig
 grep -qx 'CONFIG_SCHED_BORE=y' "$out/.config"
 grep -qx 'CONFIG_HZ=100' "$out/.config"
 grep -qx 'CONFIG_RFKILL=m' "$out/.config"
+for option in ZRAM ZSMALLOC ZRAM_MULTI_COMP ASTRA_ZRAM_ZSTD_DEFAULT ZRAM_RAMPLUS MODULE_SIG MODULE_SIG_PROTECT; do
+    grep -qx "CONFIG_$option=y" "$out/.config"
+done
+grep -Fxq 'CONFIG_SYSTEM_TRUSTED_KEYS="certs/samsung-ezk1-gki.pem"' "$out/.config"
 if grep -qE '^CONFIG_(MQ_IOSCHED_ADIOS|ASTRA_ADIOS_USERDATA_DEFAULT)=' "$out/.config"; then
     printf 'The configuration enables an unsupported I/O scheduler.\n' >&2
     exit 1

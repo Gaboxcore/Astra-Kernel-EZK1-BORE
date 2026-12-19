@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="#features">Features</a> · <a href="#installation">Installation</a> · <a href="https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1">Releases</a>
+  <a href="#features">Features</a> · <a href="#zram-multi-comp">ZRAM Multi-Comp</a> · <a href="#installation">Installation</a> · <a href="https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1">Releases</a>
 </p>
 
 ## Features
@@ -29,7 +29,25 @@
 > [!CAUTION]
 > Check the model and firmware before installing. Back up **Boot** in TWRP and keep a working boot image available.
 
+## ZRAM Multi-Comp
+
+The current source includes built-in ZRAM and zsmalloc. Samsung RAM Plus still
+sets up the swap device. LZO-RLE is the primary compressor and Zstd is prepared
+as a secondary compressor on `zram0`. Recompression is manual. The driver
+defaults to 128 page attempts and 16,384 examined slots per request.
+
+The kernel trusts the public module-signing certificate from the Samsung
+EZK1 Boot image. Module signature verification and GKI symbol protection
+remain enabled. This restores the ability to load the OEM radio modules.
+
+The SM-S928B running S928BXXS6EZK1 passed boot, Wi-Fi, Bluetooth, RAM Plus, and
+a Zstd recompression test. In that pass, 123 of 128 pages became smaller and
+182,564 bytes of compressed payload were saved.
+
 ## Installation
+
+The [BORE 5.1.0 APatch R1 recovery package](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1)
+is the earlier release without Multi-Comp. Its installation steps follow below.
 
 1. Download the TWRP ZIP from the [Astra EZK1 release](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1).
 2. Extract the boot image from the ZIP's `APatch/` folder and patch it on your device with APatch Manager.
@@ -59,7 +77,10 @@ Use `ASTRA_BASE_TREE=/path/to/Samsung_Kernels` when you already have the pinned 
 | BORE 5.1.0 | **Masahito Suzuki (firelzrd)** and **jimsterino98** for the [Linux 6.1 patch tree](https://github.com/jimsterino98/bore-scheduler/tree/d8304f91d881e9d4bb6689481457a01eae4e7f8b/patches/legacy/linux-6.1-bore) |
 | NoMount Prism | [Bouteillepleine](https://github.com/Bouteillepleine/NoMount-Suite/tree/6bdb949c5011622d0865c45d111a98653f575d12/hookless) and [maxsteeel](https://github.com/maxsteeel/nomount) |
 | Baseband Guard | [vc-teahouse](https://github.com/vc-teahouse/Baseband-guard/tree/48d9fdea643bcb41d204541400e9d8656b97a54f) |
-| APatch and recovery | [bmax121 and APatch contributors](https://github.com/bmax121/APatch), and [Team Win](https://twrp.me/about/) |
+| ZRAM Multi-Comp | **Sergey Senozhatsky** and the [upstream Linux ZRAM contributors](https://lists.openwall.net/linux-kernel/2022/10/09/126) for secondary compression and recompression |
+| RAM Plus and OEM module certificate | **Samsung** for the firmware's ZRAM writeback path and EZK1 public module-signing certificate |
+| EZK1 ZRAM integration | **Astra Kernel (Gaboxcore)** for the backport, RAM Plus compatibility, bounded requests, the Zstd default, and testing |
+| APatch and recovery | [bmax121 and APatch contributors](https://github.com/bmax121/APatch), [Team Win](https://twrp.me/about/), and the [OrangeFox Recovery contributors](https://wiki.orangefox.tech/) |
 | Astra integration and installer | **Astra Kernel (Gaboxcore)** |
 
 See the [release credits](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1#credits) for the full list by component and ZIP file.

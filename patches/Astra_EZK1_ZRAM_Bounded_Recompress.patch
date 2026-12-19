@@ -1,0 +1,103 @@
+--- a/drivers/block/zram/zram_drv.c
++++ b/drivers/block/zram/zram_drv.c
+@@ -3004,9 +3004,12 @@
+ {
+ 	u32 prio = ZRAM_SECONDARY_COMP, prio_max = ZRAM_MAX_COMPS;
+ 	struct zram *zram = dev_to_zram(dev);
+-	unsigned long nr_pages;
++	unsigned long nr_pages, start = 0, end;
+ 	char *args, *param, *val, *algo = NULL;
+ 	u32 mode = 0, threshold = 0;
++	u32 max_pages = 128, max_scan = 16384;
++	u32 attempted = 0, changed = 0;
++	u64 saved_bytes = 0;
+ 	unsigned long index;
+ 	struct page *page;
+ 	ssize_t ret;
+@@ -3015,7 +3018,7 @@
+ 	while (*args) {
+ 		args = next_arg(args, &param, &val);
+ 
+-		if (!*val)
++		if (!val || !*val)
+ 			return -EINVAL;
+ 
+ 		if (!strcmp(param, "type")) {
+@@ -3045,9 +3048,21 @@
+ 			algo = val;
+ 			continue;
+ 		}
++
++		if (!strcmp(param, "max_pages"))
++			ret = kstrtouint(val, 10, &max_pages);
++		else if (!strcmp(param, "max_scan"))
++			ret = kstrtouint(val, 10, &max_scan);
++		else if (!strcmp(param, "start"))
++			ret = kstrtoul(val, 10, &start);
++		else
++			return -EINVAL;
++		if (ret)
++			return ret;
+ 	}
+ 
+-	if (threshold >= PAGE_SIZE)
++	if (threshold >= PAGE_SIZE || !max_pages || max_pages > 1024 ||
++	    !max_scan || max_scan > 65536)
+ 		return -EINVAL;
+ 
+ 	down_read(&zram->init_lock);
+@@ -3057,6 +3072,11 @@
+ 	}
+ 
+ 	nr_pages = zram->disksize >> PAGE_SHIFT;
++	if (start >= nr_pages) {
++		ret = -EINVAL;
++		goto release_init_lock;
++	}
++	end = start + min_t(unsigned long, max_scan, nr_pages - start);
+ 
+ 	if (algo) {
+ 		bool found = false;
+@@ -3085,7 +3105,8 @@
+ 	}
+ 
+ 	ret = len;
+-	for (index = 0; index < nr_pages; index++) {
++	for (index = start; index < end && attempted < max_pages; index++) {
++		unsigned int before, after;
+ 		int err = 0;
+ 
+ 		zram_slot_lock(zram, index);
+@@ -3107,18 +3128,32 @@
+ 		    zram_test_flag(zram, index, ZRAM_INCOMPRESSIBLE))
+ 			goto next;
+ 
++		before = zram_get_obj_size(zram, index);
++		if (before < threshold ||
++		    zram_get_priority(zram, index) >= prio_max - 1)
++			goto next;
++		attempted++;
+ 		err = zram_recompress(zram, index, page, threshold,
+ 				      prio, prio_max);
++		after = zram_get_obj_size(zram, index);
++		if (!err && after < before) {
++			changed++;
++			saved_bytes += before - after;
++		}
+ next:
+ 		zram_slot_unlock(zram, index);
+ 		if (err) {
+ 			ret = err;
++			index++;
+ 			break;
+ 		}
+ 
+ 		cond_resched();
+ 	}
+ 
++	pr_info("astra_recompress: dev=%s start=%lu scanned=%lu attempted=%u changed=%u saved_payload=%llu next=%lu status=%ld\n",
++		zram->disk->disk_name, start, index - start, attempted,
++		changed, saved_bytes, index, ret < 0 ? ret : 0);
+ 	__free_page(page);
+ 
+ release_init_lock:

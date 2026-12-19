@@ -1,0 +1,64 @@
+--- a/drivers/block/zram/Kconfig
++++ b/drivers/block/zram/Kconfig
+@@ -117,3 +117,11 @@
+ 	  re-compress pages using a potentially slower but more effective
+ 	  compression algorithm. Note, that IDLE page recompression
+ 	  requires ZRAM_MEMORY_TRACKING.
++
++config ASTRA_ZRAM_ZSTD_DEFAULT
++	bool "Select Zstd as the default secondary compressor for zram0"
++	depends on ZRAM=y && ZRAM_MULTI_COMP && CRYPTO_ZSTD=y
++	help
++	  Select Zstd for zram0 when it has no configured secondary
++	  compressor. If Zstd setup fails, use just the primary compressor.
++	  Recompression is manually triggered.
+--- a/drivers/block/zram/zram_drv.c
++++ b/drivers/block/zram/zram_drv.c
+@@ -3405,6 +3405,37 @@
+ 	up_write(&zram->init_lock);
+ }
+ 
++#ifdef CONFIG_ASTRA_ZRAM_ZSTD_DEFAULT
++static void zram_init_default_secondary(struct zram *zram)
++{
++	const u32 prio = ZRAM_SECONDARY_COMP;
++	struct zcomp *comp;
++	char *algorithm;
++
++	if (zram->disk->first_minor || zram->num_active_comps != 1 ||
++	    !strcmp(zram->comp_algs[ZRAM_PRIMARY_COMP], "zstd"))
++		return;
++
++	algorithm = kstrdup("zstd", GFP_KERNEL);
++	if (!algorithm) {
++		pr_warn("zram0: unable to allocate the default secondary compressor name\n");
++		return;
++	}
++
++	comp = zcomp_create(algorithm);
++	if (IS_ERR(comp)) {
++		pr_warn("zram0: unable to initialize default Zstd compressor (%ld)\n",
++			PTR_ERR(comp));
++		kfree(algorithm);
++		return;
++	}
++
++	comp_algorithm_set(zram, prio, algorithm);
++	zram->comps[prio] = comp;
++	zram->num_active_comps++;
++}
++#endif
++
+ static ssize_t disksize_store(struct device *dev,
+ 		struct device_attribute *attr, const char *buf, size_t len)
+ {
+@@ -3446,6 +3477,9 @@
+ 		zram->comps[prio] = comp;
+ 		zram->num_active_comps++;
+ 	}
++#ifdef CONFIG_ASTRA_ZRAM_ZSTD_DEFAULT
++	zram_init_default_secondary(zram);
++#endif
+ #ifdef CONFIG_ZRAM_RAMPLUS
+ 	init_lru_writeback(zram, disksize);
+ #endif
