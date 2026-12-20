@@ -1,4 +1,6 @@
-<h1 align="center"><img src="assets/astra-kernel-banner.png" alt="Astra Kernel" width="1080"></h1>
+<p align="center"><img src="assets/astra-kernel-banner.png" alt="Astra Kernel for Samsung Galaxy S24 Ultra" width="1080"></p>
+
+# Astra Kernel for Samsung Galaxy S24 Ultra
 
 > [!IMPORTANT]
 > **One UI 9 only.** This kernel is for the **Galaxy S24 Ultra (SM-S928B)** running **S928BXXS6EZK1**.
