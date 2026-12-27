@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="#features-ezk1">EZK1 Features</a> · <a href="#zram-multi-comp">ZRAM Multi-Comp</a> · <a href="#installation-ezk1">EZK1 Installation</a> · <a href="https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-multicomp">Multi-Comp release</a> · <a href="https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1">Original BORE release</a>
+  <a href="#ezl1-stock-cpu--250-hz-december-23-2026">EZL1 Stock CPU</a> · <a href="#features-ezk1">EZK1 Features</a> · <a href="#zram-multi-comp">ZRAM Multi-Comp</a> · <a href="#installation-ezk1">EZK1 Installation</a> · <a href="https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-multicomp">Multi-Comp release</a> · <a href="https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1">Original BORE release</a>
 </p>
 
 ## EZL1 Stock CPU · 250 Hz (December 23, 2026)
@@ -30,7 +30,7 @@ This separate Astra variant restores Samsung's CPUFreq and idle CPU behavior, om
 
 The Stock CPU package was rebuilt and its ZIP integrity checked. Its individual boot, radio and CPU behavior still require device validation. The known working no-backup recovery installer is retained. The corresponding config, ABI whitelist, public Samsung module certificate and CPU-revert reference patch are bundled in the ZIP.
 
-**Download status:** the EZL1 Stock CPU recovery ZIP is prepared; its GitHub release asset is pending publication. Existing EZK1 releases remain available below. The source-build instructions and detailed features below describe the original EZK1 builds, not the EZL1 Stock CPU configuration.
+**Download:** [EZL1 Stock CPU 250 Hz release](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezl1-stockcpu-250hz) · [Flashable ZIP](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/download/ezl1-stockcpu-250hz/Astra_EZL1_StockCPU_250Hz_BORE_Multicomp_APatch_TWRP_OFOX_NO_BACKUP.zip). Published as a pre-release on December 27, 2026. Existing EZK1 releases remain available below. The source-build instructions and detailed features below describe the original EZK1 builds, not the EZL1 Stock CPU configuration.
 
 ## Features (EZK1)
 
