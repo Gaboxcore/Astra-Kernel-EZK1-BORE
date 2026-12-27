@@ -3,10 +3,10 @@
 # Astra Kernel for Samsung Galaxy S24 Ultra
 
 > [!IMPORTANT]
-> **One UI 9 only.** This kernel is for the **Galaxy S24 Ultra (SM-S928B)** running **S928BXXS6EZK1** or **S928BXXS6EZL1**, using the matching firmware-specific package.
+> **One UI 9 only.** Astra Kernel Stock CPU is intended for the **Galaxy S24 Ultra (SM-S928B)** across One UI 9 firmware versions, including EZK1 and EZL1. No EZL1-only firmware restriction applies. Compatibility with every individual firmware build has not been exhaustively tested.
 
 <p align="center">
-  <img alt="Firmware EZK1 and EZL1" src="https://img.shields.io/badge/Firmware-EZK1%20%7C%20EZL1-465B9B?style=flat">
+  <img alt="One UI 9" src="https://img.shields.io/badge/One%20UI-9-465B9B?style=flat">
   <img alt="Linux 6.1.162" src="https://img.shields.io/badge/Linux-6.1.162-465B9B?style=flat">
   <img alt="APatch" src="https://img.shields.io/badge/Root-APatch-465B9B?style=flat">
   <img alt="BORE" src="https://img.shields.io/badge/Scheduler-BORE-465B9B?style=flat">
@@ -18,17 +18,19 @@
 
 ## EZL1 Stock CPU · 250 Hz (December 23, 2026)
 
-**Galaxy S24 Ultra SM-S928B (e3q) · One UI 9 only · S928BXXS6EZL1 · Linux 6.1.162 ARM64.**
+**Galaxy S24 Ultra SM-S928B (e3q) · One UI 9 only · Linux 6.1.162 ARM64.**
+
+EZL1 is the build base, not a firmware requirement. Stock CPU compatibility extends to One UI 9, including EZK1.
 
 This Astra variant uses **stock Samsung CPU frequencies and frequency limits**, retaining original CPUFreq and CPU idle behavior, as well as BORE 5.1, a 250 Hz tick, NoMount Prism, Baseband Guard, ZRAM Multi-Comp, BBRv3, built-in RFKILL, NTSync and APatch 11307 / KernelPatch 0.14.0. It is not a fully stock kernel. WALT is provided by the vendor; effective frequency limits depend on runtime QoS.
 
 - Recovery package: `Astra_EZL1_StockCPU_250Hz_BORE_Multicomp_APatch_TWRP_OFOX_NO_BACKUP.zip`.
 - The installer preserves Astra's banner, stages and checks the Boot image, and verifies the written partition. It does not mount or decrypt Data or create an automatic Boot backup. The APatch Manager 11307 APK is included for manual installation.
-- **Make a manual Boot backup before flashing** and keep a working Boot image accessible in recovery. Confirm EZL1 firmware yourself; the installer does not verify the exact firmware.
+- **Make a manual Boot backup before flashing** and keep a working Boot image accessible in recovery. Confirm the device model and One UI 9 before flashing.
 - ZIP SHA-256: `e6079317bde887f76c812d631349ffce86ea61bfc557aaca51432565509ffda7`.
 - Boot SHA-256: `d9e324667d9fc09bc9cb82170b6331163797913cd1b160ec9b849b1fba1196b7`.
 
-The Stock CPU package was rebuilt and its ZIP integrity checked. Its individual boot, radio and CPU behavior still require device validation. The known working no-backup recovery installer is retained. The corresponding config, ABI whitelist, public Samsung module certificate and CPU-revert reference patch are bundled in the ZIP.
+The Stock CPU package was rebuilt and its ZIP integrity checked. The maintainer reports that this kernel also works on EZK1. Other One UI 9 firmware builds and individual radio/CPU behavior have not been exhaustively validated. The known working no-backup recovery installer is retained. The corresponding config, ABI whitelist, public Samsung module certificate and CPU-revert reference patch are bundled in the ZIP.
 
 **Download:** [EZL1 Stock CPU 250 Hz release](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezl1-stockcpu-250hz) · [Flashable ZIP](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/download/ezl1-stockcpu-250hz/Astra_EZL1_StockCPU_250Hz_BORE_Multicomp_APatch_TWRP_OFOX_NO_BACKUP.zip). Published as the latest release on December 27, 2026.
 
