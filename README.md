@@ -20,7 +20,7 @@
 
 **Galaxy S24 Ultra SM-S928B (e3q) · One UI 9 only · S928BXXS6EZL1 · Linux 6.1.162 ARM64.**
 
-This separate Astra variant restores Samsung's CPUFreq and idle CPU behavior, omitting the WildKernel minimum-frequency limiter and BKLYN CPUFreq patches, while retaining BORE 5.1, a 250 Hz tick, NoMount Prism, Baseband Guard, ZRAM Multi-Comp, BBRv3, built-in RFKILL, NTSync and APatch 11307 / KernelPatch 0.14.0. It is not a fully stock kernel. WALT is provided by the vendor; effective frequency limits depend on runtime QoS.
+This Astra variant uses **stock Samsung CPU frequencies and frequency limits**, retaining original CPUFreq and CPU idle behavior, as well as BORE 5.1, a 250 Hz tick, NoMount Prism, Baseband Guard, ZRAM Multi-Comp, BBRv3, built-in RFKILL, NTSync and APatch 11307 / KernelPatch 0.14.0. It is not a fully stock kernel. WALT is provided by the vendor; effective frequency limits depend on runtime QoS.
 
 - Recovery package: `Astra_EZL1_StockCPU_250Hz_BORE_Multicomp_APatch_TWRP_OFOX_NO_BACKUP.zip`.
 - The installer preserves Astra's banner, stages and checks the Boot image, and verifies the written partition. It does not mount or decrypt Data or create an automatic Boot backup. The APatch Manager 11307 APK is included for manual installation.
@@ -30,7 +30,11 @@ This separate Astra variant restores Samsung's CPUFreq and idle CPU behavior, om
 
 The Stock CPU package was rebuilt and its ZIP integrity checked. Its individual boot, radio and CPU behavior still require device validation. The known working no-backup recovery installer is retained. The corresponding config, ABI whitelist, public Samsung module certificate and CPU-revert reference patch are bundled in the ZIP.
 
-**Download:** [EZL1 Stock CPU 250 Hz release](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezl1-stockcpu-250hz) · [Flashable ZIP](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/download/ezl1-stockcpu-250hz/Astra_EZL1_StockCPU_250Hz_BORE_Multicomp_APatch_TWRP_OFOX_NO_BACKUP.zip). Published as a pre-release on December 27, 2026. Existing EZK1 releases remain available below. The source-build instructions and detailed features below describe the original EZK1 builds, not the EZL1 Stock CPU configuration.
+**Download:** [EZL1 Stock CPU 250 Hz release](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezl1-stockcpu-250hz) · [Flashable ZIP](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/download/ezl1-stockcpu-250hz/Astra_EZL1_StockCPU_250Hz_BORE_Multicomp_APatch_TWRP_OFOX_NO_BACKUP.zip). Published as the latest release on December 27, 2026.
+
+**Optional companion app:** [Astra Kernel Manager 0.1.4 (APK)](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/download/ezl1-stockcpu-250hz/Astra_Kernel_Manager_0_1_4_Aviso_Unico_TEST.apk), with CPU governor management and Adaptive Boost handling. Install separately after booting Android.
+
+Existing EZK1 releases remain available below. The source-build instructions and detailed features below describe the original EZK1 builds, not the EZL1 Stock CPU configuration.
 
 ## Features (EZK1)
 
