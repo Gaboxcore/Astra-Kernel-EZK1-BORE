@@ -3,20 +3,36 @@
 # Astra Kernel for Samsung Galaxy S24 Ultra
 
 > [!IMPORTANT]
-> **One UI 9 only.** This kernel is for the **Galaxy S24 Ultra (SM-S928B)** running **S928BXXS6EZK1**.
+> **One UI 9 only.** This kernel is for the **Galaxy S24 Ultra (SM-S928B)** running **S928BXXS6EZK1** or **S928BXXS6EZL1**, using the matching firmware-specific package.
 
 <p align="center">
-  <img alt="Firmware EZK1" src="https://img.shields.io/badge/Firmware-EZK1-465B9B?style=flat">
+  <img alt="Firmware EZK1 and EZL1" src="https://img.shields.io/badge/Firmware-EZK1%20%7C%20EZL1-465B9B?style=flat">
   <img alt="Linux 6.1.162" src="https://img.shields.io/badge/Linux-6.1.162-465B9B?style=flat">
   <img alt="APatch" src="https://img.shields.io/badge/Root-APatch-465B9B?style=flat">
   <img alt="BORE" src="https://img.shields.io/badge/Scheduler-BORE-465B9B?style=flat">
 </p>
 
 <p align="center">
-  <a href="#features">Features</a> · <a href="#zram-multi-comp">ZRAM Multi-Comp</a> · <a href="#installation">Installation</a> · <a href="https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-multicomp">Multi-Comp release</a> · <a href="https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1">Original BORE release</a>
+  <a href="#features-ezk1">EZK1 Features</a> · <a href="#zram-multi-comp">ZRAM Multi-Comp</a> · <a href="#installation-ezk1">EZK1 Installation</a> · <a href="https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-multicomp">Multi-Comp release</a> · <a href="https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1">Original BORE release</a>
 </p>
 
-## Features
+## EZL1 Stock CPU · 250 Hz (December 23, 2026)
+
+**Galaxy S24 Ultra SM-S928B (e3q) · One UI 9 only · S928BXXS6EZL1 · Linux 6.1.162 ARM64.**
+
+This separate Astra variant restores Samsung's CPUFreq and idle CPU behavior, omitting the WildKernel minimum-frequency limiter and BKLYN CPUFreq patches, while retaining BORE 5.1, a 250 Hz tick, NoMount Prism, Baseband Guard, ZRAM Multi-Comp, BBRv3, built-in RFKILL, NTSync and APatch 11307 / KernelPatch 0.14.0. It is not a fully stock kernel. WALT is provided by the vendor; effective frequency limits depend on runtime QoS.
+
+- Recovery package: `Astra_EZL1_StockCPU_250Hz_BORE_Multicomp_APatch_TWRP_OFOX_NO_BACKUP.zip`.
+- The installer preserves Astra's banner, stages and checks the Boot image, and verifies the written partition. It does not mount or decrypt Data or create an automatic Boot backup. The APatch Manager 11307 APK is included for manual installation.
+- **Make a manual Boot backup before flashing** and keep a working Boot image accessible in recovery. Confirm EZL1 firmware yourself; the installer does not verify the exact firmware.
+- ZIP SHA-256: `e6079317bde887f76c812d631349ffce86ea61bfc557aaca51432565509ffda7`.
+- Boot SHA-256: `d9e324667d9fc09bc9cb82170b6331163797913cd1b160ec9b849b1fba1196b7`.
+
+The Stock CPU package was rebuilt and its ZIP integrity checked. Its individual boot, radio and CPU behavior still require device validation. The known working no-backup recovery installer is retained. The corresponding config, ABI whitelist, public Samsung module certificate and CPU-revert reference patch are bundled in the ZIP.
+
+**Download status:** the EZL1 Stock CPU recovery ZIP is prepared; its GitHub release asset is pending publication. Existing EZK1 releases remain available below. The source-build instructions and detailed features below describe the original EZK1 builds, not the EZL1 Stock CPU configuration.
+
+## Features (EZK1)
 
 - **CPU scheduling.** BORE 5.1.0 and a 100 Hz kernel tick.
 - **Performance tuning.** CPU, memory, storage I/O, and networking optimizations from [WildKernels](https://github.com/WildKernels/kernel_patches/tree/70c394f16d82b0f85a4f07617630d82dde6d203c), with credit to the authors of the individual patches.
@@ -24,7 +40,7 @@
 - **Networking.** CUBIC by default, BBRv3 available, and IP sets enabled.
 - **Drivers.** NoMount Prism 1.36.12, Baseband Guard, and NTSync are built in. RFKILL is a module.
 
-## Compatibility
+## Compatibility (EZK1)
 
 | Device | One UI | Firmware | Kernel | KMI |
 | --- | --- | --- | --- | --- |
@@ -48,7 +64,7 @@ The SM-S928B running S928BXXS6EZK1 passed boot, Wi-Fi, Bluetooth, RAM Plus, and
 a Zstd recompression test. In that pass, 123 of 128 pages became smaller and
 182,564 bytes of compressed payload were saved.
 
-## Installation
+## Installation (EZK1)
 
 Download the [Multi-Comp recovery ZIP](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-multicomp) for SM-S928B on
 One UI 9 and S928BXXS6EZK1 with an unlocked bootloader. Install the ZIP directly in
@@ -59,7 +75,7 @@ and verifies the previous Boot before writing.
 The [original BORE 5.1.0 APatch release](https://github.com/Gaboxcore/Astra-Kernel-EZK1-BORE/releases/tag/ezk1-bore-apatch-r1) includes the earlier ZIP
 without Multi-Comp and its local APatch instructions.
 
-## Building from source
+## Building from source (EZK1)
 
 Install Git, curl, GNU tar, patch, Python 3, Make, a host GCC toolchain, binutils, bc, bison, flex, cpio, OpenSSL, and the OpenSSL and libelf development headers on Linux x86-64. The reference build uses Android Clang r487747c (17.0.2), LLD 17.0.2, and Pahole 1.23 for BTF. Make sure `pahole` is on your PATH.
 
